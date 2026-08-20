@@ -31,10 +31,10 @@ export const metadata = sidmetadata({
  * är ett tal om sajtens begränsning och inte om riksdagen. Ett förbehåll satt
  * i 148 px hade läst som skryt.
  *
- * Av samma skäl har sidan inget `Forbehall` heller. Det stod över listan och
- * bar begränsningen i grå ruta med orange kantlinje, alltså i den tyngsta
- * form sidan har näst efter panelen. Se ingressen för vad som blev kvar och
- * "Om urvalet" för resten.
+ * Begränsningen bärs därför av ingressen och av "Om urvalet", i brödtext.
+ * Sedan 2026-08-20 gäller det hela sajten: förbehållsrutan är borttagen som
+ * komponent och varje förbehåll står där det gäller. Se
+ * docs/PROSAAUDIT_2026-08.md.
  */
 export default async function Fragor() {
   const karta = await hamtaAllaFragor()

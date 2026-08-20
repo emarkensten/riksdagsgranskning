@@ -3,7 +3,7 @@ import { db, datum, heltal, lista, rader, tal, utskott } from '@/lib/db'
 import { namn, PARTIER, REGERINGSPARTIERNA } from '@/lib/parti'
 import { allaRader } from '@/lib/block'
 import { Gnista, Lutning, Tidslinje, manadsnummer } from '@/components/diagram'
-import { Etikett, Forbehall, Knapp, Partiprick } from '@/components/system'
+import { Etikett, Knapp, Partiprick } from '@/components/system'
 import { sidmetadata } from '@/lib/sajt'
 
 export const revalidate = 3600
@@ -381,12 +381,15 @@ export default async function Blocken() {
 
         <Tidslinje punkter={fonstret} uppat="Reservationer" nedat="Anföranden" />
 
-        <Forbehall rubrik="Två mått ur två register." className="mt-10">
+        <p
+          className="mt-10 max-w-[64ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
           En reservation är ett skriftligt motförslag i utskottet. Ett anförande
-          är taltid i kammaren. Att det ena minskar samtidigt som det andra ökar
-          är två observationer bredvid varandra, inte ett samband — datan kan
-          inte visa att det ena orsakade det andra.
-        </Forbehall>
+          är taltid i kammaren. Att det ena minskar när det andra ökar är två
+          observationer bredvid varandra. Att det ena skulle ha orsakat det
+          andra kan datan inte visa.
+        </p>
 
         {/*
           Tabellrubriken står utanför den scrollande behållaren, inte i
@@ -595,16 +598,18 @@ export default async function Blocken() {
           </table>
         </div>
 
-        <Forbehall rubrik="Procedur, inte enighet." className="mt-8">
+        <p
+          className="mt-8 max-w-[64ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
           Måttet räknar hur ofta partiets linje sammanföll med utskottets
           förslag i en votering. Partiets linje är det alternativ flest av dess
-          närvarande ledamöter valde. Två partier kan rösta lika av rakt motsatta
-          skäl, och ett parti kan rösta ja på ett förslag det helst hade sett
-          annorlunda.{' '}
+          närvarande ledamöter valde. Ett parti kan rösta ja på ett förslag det
+          helst hade sett annorlunda, och den skillnaden syns inte i talet.{' '}
           <Link href="/metod#definitioner" className="underline hover:opacity-70">
             Så räknas linjen
           </Link>
-        </Forbehall>
+        </p>
       </section>
 
       <section className="regel py-16">

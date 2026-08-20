@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { db, heltal, lista, rader, tal } from '@/lib/db'
 import { namn, REGERINGSPARTIERNA } from '@/lib/parti'
 import { Linjeetikett } from '@/components/rostrad'
-import { Etikett, Forbehall, Textlank } from '@/components/system'
+import { Etikett, Textlank } from '@/components/system'
 import { regeringsspann } from '@/lib/partier'
 import { sidmetadata } from '@/lib/sajt'
 
@@ -252,16 +252,14 @@ export default async function Amnen() {
             reservationer. Ett ämne som <em>övrigt</em> samlar det som inte föll
             inom någon av de femton övriga.
           </p>
+          <p>
+            {lista(REGERINGSPARTIERNA.map(namn))} röstar lika i {likhetsspann} av
+            alla voteringar. Står ett av dem namngivet ovan gäller fyndet i
+            praktiken alla tre, och vilket av namnen som hamnade där avgörs av
+            tiondelar. Därför redovisas heller inget mest enigt par per ämne:
+            det blir alltid två av de tre, alltid på 100 %.
+          </p>
         </div>
-        <Forbehall
-          rubrik={`${lista(REGERINGSPARTIERNA.map(namn))} röstar lika i ${likhetsspann} av alla voteringar.`}
-          className="mt-8"
-        >
-          När ett av dem namnges ovan gäller fyndet i praktiken alla tre — vilket
-          av de tre som står där avgörs av tiondelar. Av samma skäl redovisas
-          inte det mest eniga paret i varje ämne: det är alltid två av dessa tre,
-          och alltid 100 %.
-        </Forbehall>
         <Textlank href="/metod#klarsprak" className="mt-8">
           Så gjordes ämnesindelningen
         </Textlank>

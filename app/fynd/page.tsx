@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { antal, datum, db, heltal, lista, rader, rakna, tal } from '@/lib/db'
 import { namn, REGERINGSPARTIERNA } from '@/lib/parti'
 import { Linjeetikett } from '@/components/rostrad'
-import { Etikett, Forbehall, Knapp, Nyckeltal, Partiprick, Textlank } from '@/components/system'
+import { Etikett, Knapp, Nyckeltal, Partiprick, Textlank } from '@/components/system'
 import { Stapel } from '@/components/stapel'
 import { regeringsspann } from '@/lib/partier'
 import { sidmetadata } from '@/lib/sajt'
@@ -347,13 +347,15 @@ export default async function Start() {
           ))}
         </div>
 
-        <Forbehall rubrik="Nollorna är mekaniska." className="mt-7">
+        <p
+          className="mt-7 max-w-[64ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
           {lista(REGERINGSPARTIERNA.map(namn))} röstar lika i {d.likhetsspann} av
-          alla voteringar. Ett av dem kan därför nästan aldrig bli ensamt — de
-          två andra står redan på samma linje. Siffran mäter inte hur
-          självständigt ett parti är, utan hur ofta det drev en linje utan att få
-          sällskap.
-        </Forbehall>
+          alla voteringar, så ett av dem kan nästan aldrig bli ensamt: de två
+          andra står redan på samma linje. Siffran mäter hur ofta ett parti drev
+          en linje utan att få sällskap. Självständighet mäter den inte.
+        </p>
 
         {d.ensamExempel.length > 0 && (
           <>

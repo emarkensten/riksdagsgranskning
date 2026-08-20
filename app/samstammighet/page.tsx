@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { db, heltal, lista, rader, tal } from '@/lib/db'
 import { namn, PARTIER, REGERINGSPARTIERNA } from '@/lib/parti'
 import { Stapel } from '@/components/stapel'
-import { Chip, Etikett, Forbehall, Nyckeltal } from '@/components/system'
+import { Chip, Etikett, Nyckeltal } from '@/components/system'
 import AMNEN from '@/lib/amnen.json'
 import { sidmetadata } from '@/lib/sajt'
 
@@ -210,14 +210,17 @@ export default async function Samstammighet({
           </span>
         </div>
 
-        <Forbehall rubrik="Samma linje, inte samma åsikt." className="mt-7">
+        <p
+          className="mt-7 max-w-[62ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
           Måttet räknar hur ofta partiernas majoritetslinje sammanföll i samma
           votering. Partiets linje är det alternativ flest av dess närvarande
-          ledamöter valde, så enstaka avvikande ledamöter ändrar den inte. Ett
-          par som båda avstod räknas som eniga — avstår är ett ställningstagande,
-          inte ett uteblivet svar. Två partier kan rösta lika av rakt motsatta
-          skäl.
-        </Forbehall>
+          ledamöter valde, så enstaka avvikande ledamöter ändrar den inte, och
+          ett par som båda avstod räknas som eniga: avstår är ett
+          ställningstagande. Två partier som hamnar på samma linje kan ha gjort
+          det av rakt motsatta skäl, och det syns inte i talet.
+        </p>
       </section>
 
       <section className="regel py-16">

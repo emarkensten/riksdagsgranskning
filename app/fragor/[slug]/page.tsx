@@ -7,7 +7,7 @@ import { rakneord } from '@/lib/text'
 import { regeringsspann } from '@/lib/partier'
 import { Rostrad, Rostnyckel } from '@/components/rostrad'
 import { Kompasslank } from '@/components/kompasslank'
-import { Etikett, Forbehall, Textlank, Tillbaka } from '@/components/system'
+import { Etikett, Textlank, Tillbaka } from '@/components/system'
 import { Bock, Kryss } from '@/components/ikoner'
 import { korta, sidmetadata } from '@/lib/sajt'
 
@@ -133,23 +133,30 @@ export default async function Fragesida({ params }: { params: Promise<{ slug: st
           den som redan dragit sin slutsats. Här är risken att sidan ser ut att
           visa oppositionen som drivande och regeringen som passiv — vilket är
           datans form och inte en mätning. */}
-      <Forbehall rubrik="Läs listan med det här i minnet.">
+      <p
+        className="max-w-[70ch] text-[15.5px] leading-[1.6]"
+        style={{ color: 'var(--black-mjuk)' }}
+      >
         I en svensk votering ställs utskottets förslag som ja och motförslaget
         som nej, och motförslaget kommer nästan alltid från ett
-        oppositionsparti — det är så en opposition gör sin linje synlig.
+        oppositionsparti: det är så en opposition gör sin linje synlig.
         Regeringens egen politik går oftast en annan väg, genom propositioner
         som riksdagen godkänner utan namnupprop, och lämnar därför inget avtryck
         alls i röstdata. Listan nedan visar vilka partier som ställde sig bakom
-        just det här förslaget just den dagen. Den visar inte vem som drivit
-        frågan hårdast, och att ett parti saknas på nej-sidan är inget bevis för
-        vad partiet tycker.
-      </Forbehall>
+        just det här förslaget just den dagen. Vem som drivit frågan hårdast går
+        inte att läsa ur den, och ett parti som saknas på nej-sidan kan tycka
+        vad som helst.
+      </p>
 
       {d.sakerhet !== 'hög' && (
-        <Forbehall rubrik="Osäker tolkning." className="mt-4">
+        <p
+          className="mt-4 max-w-[70ch] text-[15px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          <strong style={{ color: 'var(--black)' }}>Osäker tolkning.</strong>{' '}
           Klarspråket för den här voteringen är ovanligt svårtolkat. Läs
           originaltexterna på voteringssidan innan du drar slutsatser.
-        </Forbehall>
+        </p>
       )}
 
       {/* Vad riksdagen faktiskt röstade om. Bron mellan väljarens fråga och
@@ -203,16 +210,19 @@ export default async function Fragesida({ params }: { params: Promise<{ slug: st
           Det måste stå intill dem och inte i en fotnot — en sida som ber en
           journalist att lita på den ska säga var texten kommer ifrån innan hon
           citerar den, och länken bredvid går till originalet ordagrant. */}
-      <Forbehall className="mt-6" litet>
+      <p
+        className="mt-6 max-w-[70ch] text-[13.5px] leading-relaxed"
+        style={{ color: 'var(--black-mjuk)' }}
+      >
         De två styckena ovan är sammanfattade ur utskottets egen förslagstext
-        med språkmodell ({d.modell}, självskattad säkerhet: {d.sakerhet}), inte
-        skrivna för hand. Rösterna nedan är däremot riksdagens egna uppgifter.
-        Originaltexterna ligger ordagrant på{' '}
+        med språkmodell ({d.modell}, självskattad säkerhet: {d.sakerhet}).
+        Rösterna nedan är riksdagens egna uppgifter. Originaltexterna ligger
+        ordagrant på{' '}
         <Link href={`/voteringar/${f.forslagspunkt}`} className="underline hover:opacity-70">
           voteringssidan
         </Link>
         , och en frågesida som inte tål jämförelsen mot dem är fel.
-      </Forbehall>
+      </p>
 
       <section className="py-12" style={{ borderBottom: '1px solid var(--linje)' }}>
         <h2 className="text-[26px] font-extrabold tracking-[-0.025em]">Så röstade partierna</h2>

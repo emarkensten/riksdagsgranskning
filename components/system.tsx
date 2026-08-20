@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { PARTIFARG } from '@/lib/parti'
-import { Info, PilHoger, PilVanster } from '@/components/ikoner'
+import { PilHoger, PilVanster } from '@/components/ikoner'
 
 /**
  * De sju byggstenar som återkommer på varje sida i Riktning 1a.
@@ -192,42 +192,6 @@ export function Chip({
 }
 
 /**
- * Förbehållet. Står alltid intill sin siffra, aldrig i en fotnot.
- *
- * Formuleringen ska stärka trovärdigheten, inte be om ursäkt: "aritmetik,
- * inte en anklagelse". Se docs/DESIGN_GUIDELINES.md.
- */
-export function Forbehall({
-  rubrik,
-  children,
-  className = '',
-  litet = false,
-}: {
-  rubrik?: string
-  children: React.ReactNode
-  className?: string
-  litet?: boolean
-}) {
-  return (
-    <div
-      className={`flex items-start gap-4 ${litet ? 'px-5 py-4' : 'px-6 py-5'} ${className}`}
-      style={{ background: 'var(--papper-djup)', borderLeft: '3px solid var(--accent)' }}
-    >
-      <span className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }}>
-        <Info storlek={litet ? 18 : 20} />
-      </span>
-      <p
-        className={`max-w-[76ch] ${litet ? 'text-[13.5px]' : 'text-[15px]'} leading-relaxed`}
-        style={{ color: 'var(--black-mjuk)' }}
-      >
-        {rubrik && <strong style={{ color: 'var(--black)' }}>{rubrik}</strong>}{' '}
-        {children}
-      </p>
-    </div>
-  )
-}
-
-/**
  * Partifärgen som en fyrkant framför namnet.
  *
  * Färgen är data — den kodar vilket parti raden gäller. Den får aldrig
@@ -248,13 +212,20 @@ export function Partiprick({ parti, storlek = 12 }: { parti: string; storlek?: n
 }
 
 /**
- * Förbehållet som en utfällbar rad — den dämpade formen av `Forbehall`.
+ * Förbehållet som en utfällbar rad. Enda kvarvarande förbehållskomponenten.
  *
  * Fyra stycken före en knapp läses som en ansvarsfriskrivning; fyra rader med
  * samma ord bakom "Läs varför" läses som ett verktyg som har ordning på sig.
- * Inget ord försvinner, bara doseringen ändras. Regeln bakom bytet: **högst en
- * stor `Forbehall` per skärm** — rutan är stark just för att den är sällsynt,
- * och två i samma flöde gör att läsaren slutar läsa båda.
+ * Inget ord försvinner, bara doseringen ändras.
+ *
+ * Rutan `Forbehall` fanns bredvid den här fram till 2026-08-20 och är
+ * borttagen. Den bar 20 förbehåll på 12 sidor, och sex av rubrikerna var samma
+ * konstruktion ("Procedur, inte enighet", "Aritmetik, inte anklagelse") — en
+ * komponent som gjorde försvar mot invändningar till arkitektur. Förbehållen
+ * står nu i brödtexten där de gäller. Se docs/PROSAAUDIT_2026-08.md.
+ *
+ * Raderna här överlevde därför att de gör något annat: de ramar in ett quiz
+ * innan besökaren börjar, och göms bakom ett klick i stället för att avbryta.
  *
  * `<details>` och inte en `useState`-panel. Elementet är fokuserbart, säger
  * själv om det är öppet eller stängt, och fungerar innan React laddat — vilket

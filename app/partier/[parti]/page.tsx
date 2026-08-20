@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { db, heltal, lista, rader, tal } from '@/lib/db'
 import { namn, partiFranSlug, slug, PARTIER, PARTIFARG, REGERINGSPARTIERNA } from '@/lib/parti'
 import { Stapel } from '@/components/stapel'
-import { Etikett, Forbehall, Partiprick, Textlank, Tillbaka } from '@/components/system'
+import { Etikett, Partiprick, Textlank, Tillbaka } from '@/components/system'
 import {
   motparter, regeringsspann, snitt, utbytbart, type Franvaro, type Par,
 } from '@/lib/partier'
@@ -143,20 +143,24 @@ export default async function Partisida({ params }: { params: Promise<{ parti: s
             mandatperioden 2022–2026. Partiets linje är det alternativ flest av
             dess närvarande ledamöter valde.
           </p>
+
+          {/* Förbehållet öppnar sidan för M, KD och L. Utan det ser tre av åtta
+              sidor närmast identiska ut, och läsaren drar slutsatsen att något
+              är trasigt i stället för att detta ÄR fyndet. */}
+          {utbytbart(parti) && (
+            <p
+              className="mt-5 max-w-[54ch] text-[16.5px] leading-[1.6]"
+              style={{ color: 'var(--black-mjuk)' }}
+            >
+              {lista(REGERINGSPARTIERNA.map(namn))} röstar lika i{' '}
+              {d.likhetsspann} av alla voteringar. Nästan varje tal nedan gäller
+              därför alla tre, och skillnaderna mellan deras sidor handlar om
+              tiondelar. Det är vad mätningen visar. Läs sidan tillsammans med
+              de andra två.
+            </p>
+          )}
         </div>
       </section>
-
-      {/* Förbehållet öppnar sidan för M, KD och L. Utan det ser tre av åtta
-          sidor närmast identiska ut, och läsaren drar slutsatsen att något är
-          trasigt i stället för att detta ÄR fyndet. */}
-      {utbytbart(parti) && (
-        <Forbehall rubrik="Läs den här sidan tillsammans med de andra två." className="mb-14">
-          {lista(REGERINGSPARTIERNA.map(namn))} röstar lika i {d.likhetsspann} av
-          alla voteringar. Nästan varje tal nedan gäller därför alla tre, och
-          skillnaderna mellan deras sidor handlar om tiondelar. Det är ett
-          resultat, inte ett fel i mätningen.
-        </Forbehall>
-      )}
 
       {/* Fyra tal på rad, delade av hårlinjer */}
       <section
@@ -301,14 +305,17 @@ export default async function Partisida({ params }: { params: Promise<{ parti: s
         </div>
 
         {ensamAntal === 0 && (
-          <Forbehall rubrik="Nollan är mekanisk." className="mt-8">
+          <p
+            className="mt-8 max-w-[64ch] text-[15.5px] leading-[1.6]"
+            style={{ color: 'var(--black-mjuk)' }}
+          >
             {lista(REGERINGSPARTIERNA.map(namn))} röstar nästan alltid lika, så
-            inget av dem kan gärna bli ensamt — de två andra står redan på samma
+            inget av dem kan gärna bli ensamt: de två andra står redan på samma
             linje.{' '}
             {d.aldrigEnsamma.length > 0 && <>Samma nolla gäller {lista(d.aldrigEnsamma.map(namn))}. </>}
-            Talet mäter inte hur självständigt ett parti är, utan hur ofta det
-            drev en linje utan att få sällskap.
-          </Forbehall>
+            Talet räknar hur ofta partiet stod utan sällskap. Det säger
+            ingenting om hur hårt partiet drev sin linje.
+          </p>
         )}
 
         {d.exempel.length > 0 && (
@@ -394,12 +401,14 @@ export default async function Partisida({ params }: { params: Promise<{ parti: s
           </div>
         </div>
 
-        <Forbehall rubrik="Talet säger hur ofta ledamöterna inte deltog, inget annat." className="mt-8" litet>
-          Skälet till frånvaron — föräldraledighet, sjukdom, tjänsteresor,
-          utskottsarbete — finns inte i öppna data, och riksdagen kvittar
-          dessutom frånvaro. Politiskt oberoende ledamöter ingår varken i
-          partiets tal eller i kammarens.
-        </Forbehall>
+        <p
+          className="mt-8 max-w-[64ch] text-[14.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          Varför en ledamot uteblev framgår inte av öppna data, och riksdagen
+          kvittar dessutom frånvaro. Politiskt oberoende ledamöter ingår varken
+          i partiets tal eller i kammarens.
+        </p>
         <Textlank href="/franvaro" className="mt-8">Se frånvaron ledamot för ledamot</Textlank>
       </section>
 
@@ -420,13 +429,17 @@ export default async function Partisida({ params }: { params: Promise<{ parti: s
           {/* Utan den här förklaringen läses ett lågt tal som passivitet, när
               det i själva verket mäter att partiet SATT i utskottsmajoriteten.
               Se docs/PLAN_EFTER_GRANSKNING.md. */}
-          <Forbehall rubrik="Talet mäter maktposition, inte aktivitet." className="mt-8">
+          <p
+            className="mt-8 max-w-[64ch] text-[15.5px] leading-[1.6]"
+            style={{ color: 'var(--black-mjuk)' }}
+          >
             {lista(REGERINGSPARTIERNA.map(namn))} skriver nästan inga
-            reservationer eftersom de <em>är</em> utskottsmajoriteten — deras
+            reservationer eftersom de <em>är</em> utskottsmajoriteten: deras
             förslag blir utskottets. Ett oppositionsparti med tusentals
-            reservationer är inte flitigare, det står bara på andra sidan. Jämför
-            därför aldrig talet mellan partier i regering och opposition.
-          </Forbehall>
+            reservationer står på andra sidan om samma sak. Talet följer alltså
+            var partiet sitter, och går därför inte att jämföra mellan regering
+            och opposition.
+          </p>
         </section>
       )}
 

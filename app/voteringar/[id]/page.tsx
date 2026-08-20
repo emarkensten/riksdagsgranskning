@@ -4,7 +4,7 @@ import { db, heltal, rader } from '@/lib/db'
 import { namn, partilinje } from '@/lib/parti'
 import { Linjeetikett, Rostnyckel } from '@/components/rostrad'
 import { Stapel } from '@/components/stapel'
-import { Forbehall, Tillbaka } from '@/components/system'
+import { Tillbaka } from '@/components/system'
 import { Bock, Kryss } from '@/components/ikoner'
 import { korta, sidmetadata } from '@/lib/sajt'
 import { rubrik } from '@/lib/votering'
@@ -130,11 +130,15 @@ export default async function Votering({ params }: { params: Promise<{ id: strin
       </section>
 
       {k.sakerhet !== 'hög' && (
-        <Forbehall rubrik="Osäker tolkning." className="mb-10">
+        <p
+          className="mb-10 max-w-[70ch] text-[15px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          <strong style={{ color: 'var(--black)' }}>Osäker tolkning.</strong>{' '}
           Underlaget för den här voteringen är ovanligt svårtolkat
           {k.sakerhet === 'låg' ? '' : ' på någon punkt'}. Läs originaltexterna
           längst ned innan du drar slutsatser.
-        </Forbehall>
+        </p>
       )}
 
       {/* Vad ett ja och ett nej innebar — sidans viktigaste upplysning */}
@@ -305,10 +309,13 @@ export default async function Votering({ params }: { params: Promise<{ id: strin
             ))}
           </div>
 
-          <Forbehall className="mt-5" litet>
+          <p
+            className="mt-5 max-w-[70ch] text-[13.5px] leading-relaxed"
+            style={{ color: 'var(--black-mjuk)' }}
+          >
             Klarspråket är maskinsammanfattat ur utskottets text ({k.modell},
             självskattad säkerhet: {k.sakerhet}). Jämför alltid mot originalet.
-          </Forbehall>
+          </p>
         </div>
       </section>
     </main>

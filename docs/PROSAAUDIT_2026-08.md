@@ -68,8 +68,13 @@ Sajtens kvot är omvänd.
 
 ### Förbehållsrutor
 
-**24 stycken på 12 sidor.** `/partier/[parti]` har sju, `/fragor/[slug]` fem,
-`/blocken` och `/franvaro` fyra var.
+**24 stycken på 12 sidor**, i två komponenter: 20 `Forbehall` (rutan) och
+4 `Forbehallsrad` (utfällbar rad, alla på `/rosta`). Rutorna är tätast på
+`/partier/[parti]` (4) och `/fragor/[slug]` (3).
+
+En första körning angav högre tal per sida. Korpusextraktorn skrev ut både
+rutans innehåll och dess `rubrik` som var sin rad, så varje ruta med rubrik
+räknades två gånger. Totalen 24 stämde, fördelningen inte.
 
 Sex av rubrikerna är antitesen i rubrikform: *"Samma linje, inte samma åsikt."*
 · *"Procedur, inte enighet."* · *"Aritmetik, inte anklagelse."* ·
@@ -162,11 +167,35 @@ Målnivå: ingen enskild form över **35 %** av förbehållen, antitesen under
 
 ---
 
+## Utfall av steg 1
+
+Beslutet blev: bort helt, ned i brödtexten där förbehållet gäller. Genomfört
+2026-08-20. Komponenten `Forbehall` är borttagen ur `components/system.tsx`,
+och alla 20 förbehåll står nu som brödtext på den plats de gäller, skrivna i
+sex olika former enligt repertoaren ovan.
+
+`Forbehallsrad` står kvar. Den gör något annat: ramar in quizet på `/rosta`
+innan besökaren börjar, bakom ett klick i stället för som avbrott.
+
+Mätt om på samma korpus efter ändringen:
+
+| Mått | Före | Efter | Mål |
+|---|---|---|---|
+| Förbehållsrutor | 24 | **0** | 0 |
+| Antites, andel av meningarna | 12,8 % | **7,9 %** | < 2 % |
+| Em-dash per 1 000 ord | 13,5 | 11,6 | ~1 |
+| σ (kadens) | 7,7 | 7,5 | rör inte |
+
+Rutorna bar alltså ungefär två femtedelar av antiteserna. De 32 som står kvar
+ligger i vanlig brödtext och når inte målet på egen hand. Kadensen är oförändrad,
+vilket var meningen.
+
 ## Nästa steg
 
-1. Beslut om `Forbehall`: bort, eller ned i brödtexten där förbehållet gäller.
+1. ~~Beslut om `Forbehall`.~~ Klart.
 2. PROSE.md byggd på detta memo, med repertoaren ovan som voice markers.
-3. `humanizer` på prosan, med PROSE.md som mål.
+3. `humanizer` på prosan, med PROSE.md som mål. Det är steget som ska ta
+   antitesen från 7,9 % till under 2 % och em-dashen till svensk nivå.
 4. `avoid-ai-swedish` som svenskt slutpass.
 
 ---

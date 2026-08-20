@@ -1,4 +1,4 @@
-import { Etikett, Forbehall, Textlank } from '@/components/system'
+import { Etikett, Textlank } from '@/components/system'
 import { AVSANDARE, NYTT_ARENDE, PROFIL, REPO, SAJT, sidmetadata } from '@/lib/sajt'
 
 export const metadata = sidmetadata({
@@ -48,29 +48,32 @@ export default function Om() {
           . Sajten namnger partier och publicerar maskinskrivna sammanfattningar
           av politiska beslut. Då ska det synas vem som svarar för dem.
         </p>
-      </section>
 
-      {/* Friskrivningen står högst upp och inte i en fotnot: namnet är hämtat
-          ur riksdagens egen vokabulär, och den som läser det som en avsändare
-          har läst fel innan hen hunnit till någon brödtext. Efter namnbytet är
-          risken större, inte mindre — "Riksdagskammaren" låter som en adress
-          inne i huset, medan "Namnupprop" lät som ett förfarande. */}
-      <Forbehall rubrik="Sajten har ingen koppling till Sveriges riksdag.">
-        <em>Riksdagskammaren</em> är rummet där de 349 ledamöterna röstar, och
-        sajten heter så därför att det avgränsar exakt vad den täcker: besluten
-        som avgjordes där. Men den är privat. Riksdagen har varken beställt,
-        granskat eller godkänt något av innehållet, och är inte ansvarig för
-        det. Riksdagens egna uppgifter ligger på{' '}
-        <a
-          href="https://data.riksdagen.se"
-          target="_blank"
-          rel="noreferrer"
-          className="underline hover:opacity-70"
+        {/* Friskrivningen står högst upp, i brödtexten. Namnet är hämtat ur
+            riksdagens egen vokabulär, och den som läser det som en avsändare
+            har läst fel innan hen hunnit vidare. Den stod i en förbehållsruta
+            fram till 2026-08-20 och flyttades ned när rutorna togs bort — se
+            docs/PROSAAUDIT_2026-08.md. */}
+        <p
+          className="stig mt-6 max-w-[54ch] text-[16.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)', animationDelay: '220ms' }}
         >
-          data.riksdagen.se
-        </a>
-        .
-      </Forbehall>
+          Namnet är riksdagens eget ord för rummet där de 349 ledamöterna
+          röstar, och det avgränsar vad sajten täcker: besluten som avgjordes
+          där. Det säger ingenting om vem som står bakom den. Sajten är privat.
+          Riksdagen har varken beställt, granskat eller godkänt innehållet och
+          ansvarar inte för det. Riksdagens egna uppgifter ligger på{' '}
+          <a
+            href="https://data.riksdagen.se"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:opacity-70"
+          >
+            data.riksdagen.se
+          </a>
+          .
+        </p>
+      </section>
 
       <section id="varfor" className="regel scroll-mt-6 py-16">
         <h2 className="rubrik text-[clamp(1.8rem,4.4vw,44px)]">Varför finns sajten?</h2>

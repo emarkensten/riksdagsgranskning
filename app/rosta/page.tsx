@@ -6,7 +6,7 @@ import { rakneord, storBokstav } from '@/lib/text'
 import { regeringsspann } from '@/lib/partier'
 import { Rostning } from '@/components/rostning'
 import { Kompasslank } from '@/components/kompasslank'
-import { Forbehall, Forbehallsrad } from '@/components/system'
+import { Forbehallsrad } from '@/components/system'
 import { SAJT_URL, sidmetadata } from '@/lib/sajt'
 
 export const revalidate = 3600
@@ -30,10 +30,10 @@ export const metadata = sidmetadata({
  * svar stannar i webbläsaren.
  *
  * **Ramen står kvar ord för ord, men i fyra utfällbara rader.** Fyra stycken
- * och en stor `Forbehall` före knappen läste som en ansvarsfriskrivning och
- * tryckte det första valet under vikningen; samma ord bakom "Läs varför" är
- * fortfarande där för den som blir misstänksam, och den som inte blir det
- * kommer i gång. Se `Forbehallsrad` i components/system.tsx.
+ * före knappen läste som en ansvarsfriskrivning och tryckte det första valet
+ * under vikningen; samma ord bakom "Läs varför" är fortfarande där för den som
+ * blir misstänksam, och den som inte blir det kommer i gång. Se
+ * `Forbehallsrad` i components/system.tsx.
  */
 export default async function Rosta() {
   // De två frågorna delar ingen data — regeringsspann() läser
@@ -80,11 +80,14 @@ export default async function Rosta() {
           </>
         }
         likhetsnotKort={
-          <Forbehall litet>
-            Innan talen: {lista(utbytbara)} röstade lika i {antalLika} frågor,
-            så att du hamnar lika nära alla tre är aritmetik och inte ett utfall
-            av dina svar.
-          </Forbehall>
+          <p
+            className="max-w-[64ch] text-[13.5px] leading-relaxed"
+            style={{ color: 'var(--black-mjuk)' }}
+          >
+            Innan talen: {lista(utbytbara)} röstade lika i {antalLika} frågor.
+            Att du hamnar lika nära alla tre följer av det, och säger ingenting
+            om hur du svarade.
+          </p>
         }
       >
         {/* Ramen, utskriven innan första frågan — men doserad. Skillnaden mot

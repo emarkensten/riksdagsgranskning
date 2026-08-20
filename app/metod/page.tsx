@@ -1,7 +1,7 @@
 import { antal, datum, db, heltal, lista, rader, rakna, tal } from '@/lib/db'
 import { namn, REGERINGSPARTIERNA } from '@/lib/parti'
 import { Stapel } from '@/components/stapel'
-import { Etikett, Forbehall, Nyckeltal, Textlank } from '@/components/system'
+import { Etikett, Nyckeltal, Textlank } from '@/components/system'
 import { regeringsspann } from '@/lib/partier'
 import { AVSANDARE, NYTT_ARENDE, REPO, sidmetadata } from '@/lib/sajt'
 import AMNEN from '@/lib/amnen.json'
@@ -536,11 +536,15 @@ export default async function Metod() {
           ))}
         </div>
 
-        <Forbehall rubrik="Ämnesindelningen är automatisk och därför trubbig." className="mt-8" litet>
-          <em>Övrigt</em> samlar det som inte föll inom någon av de{' '}
-          {AMNEN.length - 1} övriga kategorierna, och en förslagspunkt kan höra
-          hemma i två ämnen men får bara ett.
-        </Forbehall>
+        <p
+          className="mt-8 max-w-[64ch] text-[14.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          Ämnesindelningen är automatisk och därför trubbig. <em>Övrigt</em>{' '}
+          samlar det som inte föll inom någon av de {AMNEN.length - 1} övriga
+          kategorierna, och en förslagspunkt kan höra hemma i två ämnen men får
+          bara ett.
+        </p>
       </section>
 
       {olikaTal && (

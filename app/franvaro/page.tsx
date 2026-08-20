@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { antal, db, heltal, rader, rakna, tal } from '@/lib/db'
 import { namn, PARTIFARG } from '@/lib/parti'
 import { Stapel } from '@/components/stapel'
-import { Etikett, Forbehall, Partiprick, Textlank } from '@/components/system'
+import { Etikett, Partiprick, Textlank } from '@/components/system'
 import { sidmetadata } from '@/lib/sajt'
 
 export const revalidate = 3600
@@ -232,12 +232,16 @@ export default async function Franvaro() {
           ))}
         </div>
 
-        <Forbehall rubrik="Läs listan varsamt." className="mt-7">
-          Partiledare och talespersoner har systematiskt hög frånvaro eftersom
-          uppdraget ofta ligger utanför kammaren. Skälen — föräldraledighet,
-          sjukdom, tjänsteresor, utskottsarbete — finns inte i öppna data, så en
-          hög siffra är inte i sig ett påstående om försummelse.
-        </Forbehall>
+        <p
+          className="mt-7 max-w-[64ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          Partiledare och talespersoner ligger systematiskt högt, eftersom
+          uppdraget ofta ligger utanför kammaren. Skälet till en enskild
+          frånvaro finns inte i öppna data: föräldraledighet, sjukdom,
+          tjänsteresa och utskottsarbete ser likadana ut här. Talet säger hur
+          ofta ledamoten uteblev. Mer än så bär det inte.
+        </p>
       </section>
 
       <section className="regel py-16">
@@ -311,13 +315,16 @@ export default async function Franvaro() {
           )}
         </p>
 
-        <Forbehall rubrik="Aritmetik, inte anklagelse." className="mt-7">
-          Beräkningen bygger på antagandet att de frånvarande hade följt
-          partilinjen, och riksdagen kvittar frånvaro: när en ledamot uteblir
-          avstår ofta en ledamot från motsatt sida frivilligt, just för att
-          styrkeförhållandet ska hålla. Vilka voteringar som kvittades framgår
-          inte av öppna data.
-        </Forbehall>
+        <p
+          className="mt-7 max-w-[64ch] text-[15.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          Räkningen vilar på ett antagande: att de frånvarande hade följt
+          partilinjen. Den tar heller ingen hänsyn till kvittning. När en
+          ledamot uteblir avstår ofta en ledamot från motsatt sida frivilligt,
+          just för att styrkeförhållandet ska hålla, och vilka voteringar som
+          kvittades framgår inte av öppna data.
+        </p>
 
         <ol className="mt-9">
           {d.jamnaMedText.map((j: any) => (

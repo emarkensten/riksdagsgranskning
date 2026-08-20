@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { heltal, lista, tal } from '@/lib/db'
 import { PARTIER, namn, slug, REGERINGSPARTIERNA } from '@/lib/parti'
 import { hamtaAlla, motparter, snitt } from '@/lib/partier'
-import { Etikett, Forbehall, Partiprick, Textlank } from '@/components/system'
+import { Etikett, Partiprick, Textlank } from '@/components/system'
 import { sidmetadata } from '@/lib/sajt'
 
 export const revalidate = 3600
@@ -144,11 +144,13 @@ export default async function Partier() {
           Deras sidor kommer därför att säga nästan samma sak, och det är ett
           resultat i sig snarare än ett fel. Läs dem som tre vyer av samma block.
         </p>
-        <Forbehall rubrik="Talen mäter position, inte kvalitet." className="mt-8" litet>
-          Samstämmighet säger var i kammaren ett parti står, inte om det har
-          rätt eller får igenom mest. Två partier kan rösta lika av rakt motsatta
-          skäl.
-        </Forbehall>
+        <p
+          className="mt-6 max-w-[62ch] text-[16.5px] leading-[1.6]"
+          style={{ color: 'var(--black-mjuk)' }}
+        >
+          Säger ett högt tal att partiet har rätt, eller får igenom mest? Nej.
+          Talet visar var i kammaren partiet står, ingenting mer.
+        </p>
         {/* Till frågan, inte till begränsningslistan: avsnittet ovan ställer
             exakt den fråga metodsidan numera har en egen adress för. */}
         <Textlank href="/metod#tre-lika" className="mt-8">
